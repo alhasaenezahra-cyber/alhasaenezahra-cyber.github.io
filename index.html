@@ -4,116 +4,275 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zahra Al Hasane | Cybersecurity Analyst Portfolio</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --text-color: #c9d1d9;
-            --accent-color: #58a6ff;
-            --btn-purple: #a371f7;
-            --btn-yellow: #f2ca6b;
-            --btn-blue: #60caf0;
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --accent: #58a6ff;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --purple: #bc8cff;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .nav-logo {
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 80px auto 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--purple);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: var(--text-muted);
+        }
+
+        .social-icons {
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            gap: 20px;
         }
-        .container {
-            width: 100%;
-            max-width: 500px;
-            padding: 20px;
-            text-align: center;
+
+        .social-icons a {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            transition: color 0.2s, transform 0.2s;
         }
-        .profile-card {
-            background-color: var(--card-bg);
-            border: 2px solid #30363d;
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Sections Grid */
+        .section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 30px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-        }
-        h1 {
-            color: #fff;
-            margin-bottom: 5px;
-            font-size: 24px;
-        }
-        .title-tag {
-            background-color: rgba(163, 113, 247, 0.15);
-            color: var(--btn-purple);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            display: inline-block;
-            margin-bottom: 20px;
-            font-weight: 600;
-            border: 1px solid rgba(163, 113, 247, 0.3);
-        }
-        .bio {
-            font-size: 15px;
-            line-height: 1.6;
             margin-bottom: 30px;
         }
-        .links-flex {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .btn {
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 14px;
-            border-radius: 8px;
-            text-decoration: none;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        /* Lists & items */
+        .item-card {
+            padding: 15px 0;
+        }
+
+        .item-card:not(:last-child) {
+            border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
             font-weight: bold;
-            font-size: 16px;
-            color: #0d1117;
-            transition: transform 0.2s, filter 0.2s;
+            color: #fff;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
+
+        .item-sub {
+            color: var(--purple);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
         }
-        .btn-linkedin { background-color: var(--btn-yellow); }
-        .btn-carrd { background-color: var(--btn-blue); }
-        .footer {
-            margin-top: 30px;
-            font-size: 12px;
-            color: #8b949e;
+
+        .item-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="profile-card">
-        <h1>Zahra Al Hasane</h1>
-        <div class="title-tag">Cybersecurity Analyst</div>
-        
-        <p class="bio">
-            Cyber Security Specialist passionate about protecting digital assets, analyzing vulnerabilities, and building secure environments.
-        </p>
-
-        <div class="links-flex">
-            <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" class="btn btn-linkedin">
-                LinkedIn Profile
-            </a>
-            <a href="https://zahra-alhasane.carrd.co/" target="_blank" class="btn btn-carrd">
-                Carrd Profile
-            </a>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fa-solid fa-shield-halved"></i> Zahra Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
         </div>
+    </nav>
 
-        <div class="footer">
-            &copy; 2026 Zahra Al Hasane. All Rights Reserved.
-        </div>
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <h1>Zahra Al Hasane</h1>
+            <div class="subtitle">Cybersecurity Analyst</div>
+            <p>
+                Dedicated Cyber Security Specialist passionate about protecting digital assets, analyzing vulnerabilities, monitoring network environments, and building secure information infrastructures.
+            </p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://zahra-alhasane.carrd.co/" target="_blank" title="Carrd"><i class="fa-solid fa-link"></i></a>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section" id="experience">
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Professional Experience</h2>
+            
+            <div class="item-card">
+                <div class="item-header">
+                    <span>Cybersecurity Analyst & Monitoring</span>
+                    <span>Present</span>
+                </div>
+                <div class="item-sub">Security Operations & Analysis</div>
+                <p class="item-desc">Focused on network monitoring, identifying vulnerabilities, checking protocols, and analyzing threat logs to defend enterprise environments.</p>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="section" id="certifications">
+            <h2 class="section-title"><i class="fa-solid fa-certificate"></i> Certifications & Training</h2>
+            
+            <div class="item-card">
+                <div class="item-header">
+                    <span>Cybersecurity Operations Fundamentals</span>
+                    <span>2026</span>
+                </div>
+                <div class="item-sub">Professional Technical Training</div>
+                <p class="item-desc">Hands-on experience in threat detection, defensive security architectures, and risk management framework verification.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Get In Touch</h2>
+            <div class="item-card">
+                <p class="item-desc" style="margin-bottom: 15px;">If you would like to collaborate, discuss security strategies, or view project repositories, feel free to reach out via professional networks.</p>
+                <div class="social-icons" style="justify-content: flex-start;">
+                    <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </div>
-</div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Zahra Al Hasane. Powered by GitHub Pages. All Rights Reserved.
+    </footer>
 
 </body>
 </html>
