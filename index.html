@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zahra Al Hasane | Cybersecurity Analyst Portfolio</title>
-    <!-- FontAwesome Icons -->
+    <title>Zahra Al Hasane | Cybersecurity Portfolio</title>
+    <!-- استدعاء الخطوط والأيقونات السيبرانية -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* الألوان الرسمية للهوية السيبرانية الخضراء */
         :root {
-            --bg-dark: #030712;
-            --bg-card: #0b1329;
-            --emerald: #10b981;
-            --emerald-glow: rgba(16, 185, 129, 0.15);
-            --text-white: #f3f4f6;
-            --text-gray: #9ca3af;
-            --border-gray: #1f2937;
+            --bg-color: #0d0f12;
+            --card-bg: #161a1f;
+            --primary-color: #00a859; /* اللون الأخضر الزمردي المتناسق */
+            --text-color: #ffffff;
+            --text-muted: #a0aec0;
         }
 
         * {
@@ -24,386 +24,259 @@
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-white);
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
-            padding-bottom: 60px;
         }
 
-        /* Navbar */
+        /* شريط التنقل العلوي */
         nav {
-            max-width: 1200px;
-            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 25px 20px;
+            padding: 20px 8%;
+            background-color: rgba(13, 15, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-color);
         }
 
-        .nav-logo {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--emerald);
-            text-decoration: none;
-            text-transform: uppercase;
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
             letter-spacing: 1px;
         }
 
         .nav-links {
+            list-style: none;
             display: flex;
             gap: 25px;
-            list-style: none;
         }
 
         .nav-links a {
-            color: var(--text-gray);
+            color: var(--text-color);
             text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.2s;
+            font-size: 16px;
+            transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--text-white);
+            color: var(--primary-color);
         }
 
-        /* Main Container */
-        .container {
-            max-width: 1200px;
-            margin: 40px auto 0 auto;
-            padding: 0 20px;
+        /* الواجهة الرئيسية الهيدر */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 10%;
+            background: linear-gradient(to bottom, rgba(13,15,18,0.8), #0d0f12), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            border-bottom: 1px solid #1f242c;
         }
 
-        /* Hero Grid Layout */
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 40px;
-            align-items: start;
-            margin-bottom: 60px;
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 52px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
         }
 
-        @media (max-width: 768px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-            }
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 3px;
         }
 
-        /* Left Side: Intro */
-        .intro-side {
-            padding-top: 20px;
+        .hero p {
+            max-width: 700px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 18px;
         }
 
-        .badge {
-            background-color: rgba(16, 185, 129, 0.1);
-            color: var(--emerald);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-        }
-
-        .intro-side h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: var(--text-white);
-        }
-
-        .intro-side h1 span {
-            color: var(--emerald);
-        }
-
-        .intro-side p {
-            color: var(--text-gray);
-            font-size: 1.1rem;
-            margin-bottom: 35px;
-            max-width: 650px;
-        }
-
-        /* Buttons layout */
-        .btn-group {
+        /* الأزرار التفاعلية والأيقونات */
+        .btn-container {
             display: flex;
             gap: 15px;
+            margin-bottom: 30px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            border-radius: 6px;
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: transform 0.2s, background-color 0.2s;
-        }
-
-        .btn-primary {
-            background-color: var(--emerald);
-            color: #000;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            background-color: #059669;
-        }
-
-        .btn-secondary {
-            background-color: #1f2937;
-            color: var(--text-white);
-            border: 1px solid var(--border-gray);
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-2px);
-            background-color: #374151;
-        }
-
-        /* Right Side: Focus Card */
-        .focus-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-gray);
-            border-radius: 16px;
-            padding: 35px;
-            position: relative;
-        }
-
-        .focus-card .icon-shield {
-            color: var(--emerald);
-            font-size: 2.2rem;
-            margin-bottom: 25px;
-        }
-
-        .focus-card .version-tag {
-            position: absolute;
-            top: 35px;
-            right: 35px;
-            color: var(--text-gray);
-            font-size: 0.75rem;
-            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Oswald', sans-serif;
             letter-spacing: 1px;
         }
 
-        .focus-card h3 {
-            font-size: 1.2rem;
-            color: var(--text-white);
-            margin-bottom: 20px;
-            font-weight: 700;
+        .btn.active {
+            background-color: var(--primary-color);
         }
 
-        .tags-container {
+        .btn:hover {
+            background-color: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .social-icons {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            gap: 20px;
+            font-size: 24px;
         }
 
-        .tag {
-            background-color: rgba(17, 24, 39, 0.6);
-            color: var(--emerald);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 0.85rem;
+        .social-icons a {
+            color: var(--text-muted);
+            transition: color 0.3s;
         }
 
-        /* Projects Section Header */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 40px;
-            margin-bottom: 30px;
+        .social-icons a:hover {
+            color: var(--primary-color);
         }
 
-        .section-header h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
+        /* قسم المهارات والمشاريع */
+        .container {
+            padding: 80px 8%;
         }
 
-        .section-header .sub-header {
-            color: var(--text-gray);
-            font-size: 0.95rem;
-            margin-top: 5px;
-        }
-
-        .all-repos-link {
-            color: var(--emerald);
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.95rem;
-        }
-
-        .all-repos-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .project-card {
-            background-color: rgba(11, 19, 41, 0.4);
-            border: 1px solid var(--border-gray);
-            border-radius: 12px;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
             position: relative;
         }
 
-        .project-card .proj-icon {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            color: var(--emerald);
-            font-size: 1.1rem;
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
         }
 
-        .project-card .proj-badge {
-            color: var(--emerald);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 10px;
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
         }
 
-        .project-card h4 {
-            font-size: 1.4rem;
-            color: var(--text-white);
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1f242c;
+            border-radius: 6px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .project-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
             margin-bottom: 15px;
-            font-weight: 700;
         }
 
         .project-card p {
-            color: var(--text-gray);
-            font-size: 0.95rem;
-            margin-bottom: 25px;
+            color: var(--text-muted);
+            font-size: 15px;
         }
 
-        .project-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: var(--text-gray);
-        }
-
-        .project-footer .explore-link {
-            color: var(--emerald);
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #090b0d;
+            border-top: 1px solid #1f242c;
+            color: var(--text-muted);
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
+    <!-- شريط التنقل العلوي -->
     <nav>
-        <a href="#" class="nav-logo">Zahra Al Hasane.</a>
+        <div class="logo">ZAHRA PORTFOLIO</div>
         <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Home</a></li>
+            <li><a href="#projects">Focus & Skills</a></li>
+            <li><a href="https://sites.google.com/view/zahra-alhasane" target="_blank" style="color: var(--primary-color); font-weight: bold;">Google Site</a></li>
         </ul>
     </nav>
 
-    <!-- Main Content Grid -->
-    <div class="container">
-
-        <!-- Hero Section -->
-        <section class="hero-grid" id="about">
-            <!-- Left Column -->
-            <div class="intro-side">
-                <div class="badge">Cyber Security Specialist & Analyst</div>
-                <h1>Hi, I'm <span>Zahra Al Hasane</span></h1>
-                <p>
-                    Dedicated Cyber Security Specialist passionate about protecting digital environments, monitoring complex network traffic, investigating vulnerabilities, and implementing robust proactive security frameworks.
-                </p>
-                <div class="btn-group">
-                    <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" class="btn btn-primary">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
-                    </a>
-                    <a href="https://alhasaenezahra.carrd.co" target="_blank" class="btn btn-secondary">
-                        <i class="fa-solid fa-link"></i> Carrd Profile
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right Column -->
-            <div class="focus-card">
-                <div class="version-tag">SECURE. v1.0</div>
-                <div class="icon-shield"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>Areas of Focus</h3>
-                <div class="tags-container">
-                    <div class="tag">Cyber Security</div>
-                    <div class="tag">Vulnerability Assessment</div>
-                    <div class="tag">Network Monitoring</div>
-                    <div class="tag">Traffic Analysis</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Header -->
-        <div class="section-header" id="projects">
-            <div>
-                <h2>Featured Projects</h2>
-                <div class="sub-header">Real-world security concepts and implementations</div>
-            </div>
-            <a href="https://alhasaenezahra.carrd.co" target="_blank" class="all-repos-link">All Portfolios <i class="fa-solid fa-arrow-right"></i></a>
+    <!-- الواجهة التعريفية الرئيسية -->
+    <section class="hero">
+        <h1>Zahra Al Hasane</h1>
+        <div class="subtitle">CYBERSECURITY ANALYST</div>
+        <p>Dedicated Cyber Security Specialist passionate about protecting digital environments, monitoring network traffic, investigating vulnerabilities, and implementing robust proactive security frameworks.</p>
+        
+        <div class="btn-container">
+            <!-- الزر الجديد والمضيء المؤدي مباشرة إلى موقع جوجل سايت المطور -->
+            <a href="https://sites.google.com/view/zahra-alhasane" target="_blank" class="btn active"><i class="fas fa-globe"></i> View Google Site</a>
+            <a href="https://alhasaenezahra.carrd.co" target="_blank" class="btn"><i class="fas fa-id-card"></i> Carrd Profile</a>
         </div>
 
-        <!-- Projects Grid -->
-        <section class="projects-grid">
-            <!-- Project 1 -->
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://alhasaenezahra-cyber.github.io" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </section>
+
+    <!-- الأقسام الفنية المتخصصة -->
+    <section class="container" id="projects">
+        <h2 class="section-title">Professional Experience & Focus</h2>
+        <div class="projects-grid">
+            
             <div class="project-card">
-                <i class="fa-solid fa-network-wired proj-icon"></i>
-                <div>
-                    <div class="proj-badge">Network Vulnerability Assessment</div>
-                    <h4>Network-Audit-Suite</h4>
-                    <p>Comprehensive security architecture review focusing on local auditing, checking infrastructure configurations, and scanning internal protocols.</p>
-                </div>
-                <div class="project-footer">
-                    <span>Security, Audit</span>
-                    <a href="https://alhasaenezahra.carrd.co" target="_blank" class="explore-link">Explore Site <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <i class="fas fa-shield-alt"></i>
+                <h3>SIEM & Monitoring</h3>
+                <p>Focused on real-time threat detection, Wazuh SIEM deployment, log analysis, alert investigation, and continuous monitoring to defend enterprise infrastructure.</p>
             </div>
 
-            <!-- Project 2 -->
             <div class="project-card">
-                <i class="fa-solid fa-terminal proj-icon"></i>
-                <div>
-                    <div class="proj-badge">Threat Monitoring & Logs</div>
-                    <h4>SIEM-Log-Defense</h4>
-                    <p>Conceptual integration of Security Information and Event Management strategies aimed at real-time analysis, logging events, and proactive defenses.</p>
-                </div>
-                <div class="project-footer">
-                    <span>SIEM, Monitoring</span>
-                    <a href="https://alhasaenezahra.carrd.co" target="_blank" class="explore-link">Explore Site <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <i class="fas fa-network-wired"></i>
+                <h3>Cybersecurity Focus</h3>
+                <p>Threat detection, vulnerability assessment, network security layout management, risk analysis, and structured SOC operations.</p>
             </div>
-        </section>
 
-    </div>
+            <div class="project-card">
+                <i class="fas fa-terminal"></i>
+                <h3>Technical Skills</h3>
+                <p>Hands-on expertise utilizing Linux systems, Python scripting for automation, Wireshark packet capture, Nmap scanning, and Windows Server management.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- التذييل السفلي للموقع -->
+    <footer>
+        <p>&copy; 2026 Zahra Al Hasane. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>
