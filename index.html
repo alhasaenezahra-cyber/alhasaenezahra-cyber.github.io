@@ -4,17 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zahra Al Hasane | Cybersecurity Portfolio</title>
-    <!-- استدعاء الخطوط والأيقونات السيبرانية -->
+    <!-- استدعاء الخطوط والأيقونات الرسمية لشعارات المواقع -->
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* الألوان الرسمية للهوية السيبرانية الخضراء */
         :root {
             --bg-color: #0d0f12;
             --card-bg: #161a1f;
-            --primary-color: #00a859; /* اللون الأخضر الزمردي المتناسق */
+            --primary-color: #00a859; /* الأخضر السيبراني اللامع */
             --text-color: #ffffff;
             --text-muted: #a0aec0;
+            
+            /* ألوان لوجوهات المواقع الرسمية للأزرار */
+            --linkedin-color: #0077b5;
+            --github-color: #24292e;
+            --google-color: #4285f4;
+            --carrd-color: #3b4252;
         }
 
         * {
@@ -30,13 +35,13 @@
             line-height: 1.6;
         }
 
-        /* شريط التنقل العلوي */
+        /* شريط التنقل العلوي النظيف */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 20px 8%;
-            background-color: rgba(13, 15, 18, 0.95);
+            background-color: #0d0f12;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -67,15 +72,15 @@
             color: var(--primary-color);
         }
 
-        /* الواجهة الرئيسية الهيدر */
+        /* الواجهة التعريفية النظيفة (الديزاين القديم المطور) */
         .hero {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 100px 10%;
-            background: linear-gradient(to bottom, rgba(13,15,18,0.8), #0d0f12), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 80px 10%;
+            background-color: #0d0f12;
             border-bottom: 1px solid #1f242c;
         }
 
@@ -90,68 +95,90 @@
         .hero .subtitle {
             font-size: 20px;
             color: var(--primary-color);
-            margin-bottom: 30px;
+            margin-bottom: 35px;
             font-weight: 700;
             letter-spacing: 3px;
         }
 
         .hero p {
-            max-width: 700px;
+            max-width: 750px;
             color: var(--text-muted);
-            margin-bottom: 40px;
+            margin-bottom: 45px;
             font-size: 18px;
         }
 
-        /* الأزرار التفاعلية والأيقونات */
-        .btn-container {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
+        /* تصميم البوتونات الجديدة الجذابة مع اللوجو */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(200px, 240px));
+            gap: 20px;
             justify-content: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 500px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: transparent;
-            color: var(--text-color);
-            border: 2px solid var(--primary-color);
+        .custom-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: #ffffff;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 4px;
+            font-size: 16px;
+            border-radius: 8px;
             transition: all 0.3s ease;
-            font-family: 'Oswald', sans-serif;
-            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
         }
 
-        .btn.active {
-            background-color: var(--primary-color);
+        /* تأثير المرور المضيء فوق الأزرار لجعلها متألقة */
+        .custom-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.2);
         }
 
-        .btn:hover {
-            background-color: var(--primary-color);
+        /* تلوين الأزرار بهوية المواقع الفخمة */
+        .btn-google {
+            background-color: #2b323d;
+            border: 2px solid var(--primary-color);
+        }
+        .btn-google:hover {
             box-shadow: 0 0 15px var(--primary-color);
         }
 
-        .social-icons {
-            display: flex;
-            gap: 20px;
-            font-size: 24px;
+        .btn-linkedin {
+            background-color: var(--linkedin-color);
+        }
+        .btn-linkedin:hover {
+            box-shadow: 0 0 15px var(--linkedin-color);
         }
 
-        .social-icons a {
-            color: var(--text-muted);
-            transition: color 0.3s;
+        .btn-github {
+            background-color: #24292e;
+            border: 1px solid #444;
+        }
+        .btn-github:hover {
+            box-shadow: 0 0 15px #ffffff;
         }
 
-        .social-icons a:hover {
-            color: var(--primary-color);
+        .btn-carrd {
+            background-color: #4a5568;
+        }
+        .btn-carrd:hover {
+            box-shadow: 0 0 15px #4a5568;
         }
 
-        /* قسم المهارات والمشاريع */
+        .custom-btn i {
+            font-size: 20px;
+        }
+
+        /* قسم المهارات والمشاريع السفلي المنسق */
         .container {
-            padding: 80px 8%;
+            padding: 70px 8%;
         }
 
         .section-title {
@@ -225,25 +252,29 @@
         <ul class="nav-links">
             <li><a href="#">Home</a></li>
             <li><a href="#projects">Focus & Skills</a></li>
-            <li><a href="https://sites.google.com/view/zahra-alhasane" target="_blank" style="color: var(--primary-color); font-weight: bold;">Google Site</a></li>
         </ul>
     </nav>
 
-    <!-- الواجهة التعريفية الرئيسية -->
+    <!-- الواجهة التعريفية النظيفة بالأزرار الجذابة واللوجوهات -->
     <section class="hero">
         <h1>Zahra Al Hasane</h1>
         <div class="subtitle">CYBERSECURITY ANALYST</div>
         <p>Dedicated Cyber Security Specialist passionate about protecting digital environments, monitoring network traffic, investigating vulnerabilities, and implementing robust proactive security frameworks.</p>
         
-        <div class="btn-container">
-            <!-- الزر الجديد والمضيء المؤدي مباشرة إلى موقع جوجل سايت المطور -->
-            <a href="https://sites.google.com/view/zahra-alhasane" target="_blank" class="btn active"><i class="fas fa-globe"></i> View Google Site</a>
-            <a href="https://alhasaenezahra.carrd.co" target="_blank" class="btn"><i class="fas fa-id-card"></i> Carrd Profile</a>
-        </div>
-
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://alhasaenezahra-cyber.github.io" target="_blank"><i class="fab fa-github"></i></a>
+        <!-- شبكة البوتونات المتألقة الجديدة مع لوجو كل موقع -->
+        <div class="btn-grid">
+            <a href="https://sites.google.com/view/zahra-alhasane" target="_blank" class="custom-btn btn-google">
+                <i class="fab fa-google"></i> Google Site
+            </a>
+            <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" class="custom-btn btn-linkedin">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://alhasaenezahra-cyber.github.io" target="_blank" class="custom-btn btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://alhasaenezahra.carrd.co" target="_blank" class="custom-btn btn-carrd">
+                <i class="fas fa-id-card"></i> Carrd Site
+            </a>
         </div>
     </section>
 
