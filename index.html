@@ -15,6 +15,8 @@
             --text-muted: #8b949e;
             --border-color: #30363d;
             --purple: #bc8cff;
+            --btn-yellow: #f2ca6b;
+            --btn-blue: #60caf0;
         }
 
         * {
@@ -116,22 +118,35 @@
             color: var(--text-muted);
         }
 
-        .social-icons {
+        .links-flex {
             display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            color: #0d1117;
+            transition: transform 0.2s, filter 0.2s;
         }
 
-        .social-icons a {
-            color: var(--text-main);
-            font-size: 1.5rem;
-            transition: color 0.2s, transform 0.2s;
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
         }
 
-        .social-icons a:hover {
-            color: var(--accent);
-            transform: translateY(-3px);
-        }
+        .btn-linkedin { background-color: var(--btn-yellow); }
+        .btn-carrd { background-color: var(--btn-blue); }
 
         /* Sections Grid */
         .section {
@@ -157,7 +172,7 @@
             color: var(--accent);
         }
 
-        /* Lists & items */
+        /* Items */
         .item-card {
             padding: 15px 0;
         }
@@ -220,9 +235,14 @@
             <p>
                 Dedicated Cyber Security Specialist passionate about protecting digital assets, analyzing vulnerabilities, monitoring network environments, and building secure information infrastructures.
             </p>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://zahra-alhasane.carrd.co/" target="_blank" title="Carrd"><i class="fa-solid fa-link"></i></a>
+            
+            <div class="links-flex">
+                <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" class="btn btn-linkedin">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn Profile
+                </a>
+                <a href="https://alhasaenezahra.carrd.co" target="_blank" class="btn btn-carrd">
+                    <i class="fa-solid fa-link"></i> Carrd Profile
+                </a>
             </div>
         </section>
 
@@ -259,11 +279,9 @@
             <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Get In Touch</h2>
             <div class="item-card">
                 <p class="item-desc" style="margin-bottom: 15px;">If you would like to collaborate, discuss security strategies, or view project repositories, feel free to reach out via professional networks.</p>
-                <div class="social-icons" style="justify-content: flex-start;">
-                    <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
-                    </a>
-                </div>
+                <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                </a>
             </div>
         </section>
 
