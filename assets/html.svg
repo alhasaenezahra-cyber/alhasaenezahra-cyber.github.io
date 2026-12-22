@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="67" height="27" viewBox="0 0 67 27" role="img" aria-label="HTML">
+  <!-- Technology mark source: https://github.com/simple-icons/simple-icons/blob/develop/icons/html5.svg -->
+  <rect x="0.5" y="0.5" width="66" height="26" rx="5" fill="#10253A" stroke="#258B89"/>
+  <svg x="8" y="6" width="15" height="15" viewBox="0 0 24 24"><path fill="#A8F3E8" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+  <text x="29" y="18" fill="#D8FFF8" font-family="Verdana, sans-serif" font-size="12" font-weight="600">HTML</text>
+</svg>

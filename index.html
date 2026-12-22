@@ -1,313 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zahra Al Hasane | Cybersecurity Portfolio</title>
-    <!-- استدعاء الخطوط والأيقونات الرسمية لشعارات المواقع -->
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #0d0f12;
-            --card-bg: #161a1f;
-            --primary-color: #00a859; /* الأخضر السيبراني اللامع */
-            --text-color: #ffffff;
-            --text-muted: #a0aec0;
-            
-            /* ألوان لوجوهات المواقع الرسمية للأزرار */
-            --linkedin-color: #0077b5;
-            --github-color: #24292e;
-            --google-color: #4285f4;
-            --carrd-color: #3b4252;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Zahra Al Hasaene — cybersecurity portfolio, SOC investigations, Google Cloud security and practical home laboratory.">
+<title>Zahra Al Hasaene | Cyber Security Portfolio</title>
+<style>
+@font-face{font-family:Inter;src:url('assets/inter-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/inter-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Space;src:url('assets/space-grotesk-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--bg:#0b1220;--surface:#111e30;--card:#16263b;--teal:#2dd4bf;--white:#f1f5f9;--muted:#b6c6d9;--line:#30475d;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.65}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #f5d26a;outline-offset:4px}.wrap{max-width:1216px;margin:auto;padding-inline:32px}.skip{position:absolute;top:-100px;left:1rem;background:var(--teal);color:var(--bg);padding:12px;z-index:100}.skip:focus{top:6px}header{position:sticky;top:0;z-index:5;background:#0b1220f4;border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;color:var(--white);font-weight:700;line-height:1.1}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:10px;color:var(--teal);font-family:Space,sans-serif;font-size:18px}.brand small{display:block;font-size:11px;color:var(--muted);margin-top:5px;font-weight:400}.nav-links{display:flex;gap:24px;align-items:center;font-size:14px}.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--teal)}.nav-links .nav-cta{border:1px solid var(--teal);border-radius:6px;color:var(--teal);padding:8px 14px}.hero{padding:88px 0 66px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 30%,#0c3b4375 0,transparent 52%),linear-gradient(140deg,#0b1220,#0e192b)}.hero-layout{display:grid;grid-template-columns:1.35fr .75fr;align-items:center;gap:70px}.eyebrow{font-family:var(--mono);color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin:0 0 14px}.eyebrow:before{content:"";display:inline-block;width:18px;height:2px;background:var(--teal);vertical-align:middle;margin-right:10px}
+h1,h2,h3{font-family:Space,Inter,sans-serif;line-height:1.16;margin:0}h1{font-size:clamp(43px,6vw,72px);letter-spacing:-.055em;max-width:740px}h1 span{color:var(--teal)}.hero .subtitle{font-size:clamp(20px,2.4vw,28px);line-height:1.35;color:#d9e8f5;margin:22px 0 16px;max-width:610px}.hero .intro{font-size:17px;color:var(--muted);max-width:580px;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-weight:700;min-height:48px;padding:12px 20px;color:var(--white);border:1px solid var(--line);font-size:14px}.btn.primary{background:var(--teal);color:var(--bg);border-color:var(--teal)}.btn:hover{filter:brightness(1.1);text-decoration:none}.hero-visual{position:relative;max-width:410px;justify-self:end;width:100%;padding:13px;border:1px solid #2b6269;border-radius:24px;background:#102233;box-shadow:0 24px 100px #0006}.hero-visual img{display:block;width:100%;aspect-ratio:1.04;object-fit:cover;border-radius:15px}.photo-caption{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);padding:13px 3px 2px}.photo-caption strong{color:var(--teal);font-family:var(--mono);font-size:12px}.status-strip{border-block:1px solid var(--line);background:#0c1827}.status-grid{display:grid;grid-template-columns:repeat(3,1fr)}.status-grid>div{padding:24px 12px 24px 0;display:flex;flex-direction:column;gap:2px}.status-grid>div+div{border-left:1px solid var(--line);padding-left:28px}.status-grid strong{font-family:Space,sans-serif;font-size:22px;color:var(--white)}.status-grid span{color:var(--muted);font-size:13px}
+section{padding:84px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:28px}.section-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.035em}.section-head p{max-width:415px;margin:0;color:var(--muted);font-size:15px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}.filters button{font:inherit;font-size:13px;padding:8px 15px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.filters button[aria-pressed=true]{border-color:var(--teal);color:var(--bg);background:var(--teal);font-weight:700}button:hover{border-color:var(--teal)}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.project-card{background:linear-gradient(155deg,#142337,#111e30);border:1px solid var(--line);padding:24px;border-radius:13px;display:flex;flex-direction:column;min-height:340px;position:relative}.project-card[hidden]{display:none}.project-card:hover{border-color:var(--teal)}.project-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:8px}.project-top .category{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}.project-top .num{color:var(--muted);font-family:var(--mono);font-size:12px}.project-card h3{font-size:23px;letter-spacing:-.025em;margin:0 0 13px}.project-card p{font-size:14px;color:var(--muted);margin:0 0 16px}.finding{border-left:2px solid var(--teal);padding-left:12px;font-size:13px;color:var(--white);margin:0 0 20px}.finding b{color:var(--teal);display:block;margin-bottom:4px;font-family:var(--mono);font-size:11px;letter-spacing:.04em}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:23px}.tags span{font-size:11px;background:#0b1725;border-radius:4px;border:1px solid #31465a;color:#cbd5e1;padding:3px 7px}.project-card .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:13px;font-weight:700}.project-card .links a{min-height:26px}.muted{color:var(--muted)}.panel-section{background:#0f1b2b;border-block:1px solid var(--line)}.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.skill-card{background:var(--bg);border:1px solid var(--line);padding:24px;border-radius:12px}.skill-card h3{font-size:20px;margin-bottom:12px}.skill-card p{color:var(--muted);font-size:14px;margin:12px 0 0}.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.badges img{height:27px;width:auto;max-width:100%}.lab-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:center}.lab-copy h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.036em}.lab-copy p{color:var(--muted);margin:18px 0 0}.diagram{border:1px solid var(--line);background:#101e2c;padding:22px;border-radius:14px}.diagram .label{font-family:var(--mono);font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:.07em;margin-bottom:17px}.diagram-inner{border:1px dashed #567286;border-radius:10px;padding:15px}.diagram-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}.node{border:1px solid var(--line);background:#16263b;border-radius:8px;padding:13px;text-align:center;color:var(--white);font-size:13px}.node strong{display:block;font-size:14px;color:var(--white)}.node small{color:var(--muted);font-size:11px}.node.collection{border-color:var(--teal);background:#10343b;grid-column:1/-1}.connector{text-align:center;color:var(--teal);font-size:13px;margin:8px 0;font-family:var(--mono)}.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.training-card{border:1px solid var(--line);border-radius:11px;padding:23px;background:var(--surface)}.training-card h3{font-size:20px;margin-bottom:9px}.training-card p{color:var(--muted);font-size:14px;margin:0}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:42px}.about h2{font-size:clamp(30px,4vw,44px)}.about p{color:var(--muted);margin:0 0 16px}.contact{background:linear-gradient(120deg,#122638,#103b40);border:1px solid #386168;padding:38px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:30px}.contact p{margin:8px 0 0;color:var(--muted)}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:950px){.hero-layout{gap:30px;grid-template-columns:1fr .7fr}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-grid{grid-template-columns:1fr}.nav-links{gap:14px}.nav-links a{font-size:12px}.section-head{align-items:start;flex-direction:column}.lab-grid{gap:22px}.hero{padding:66px 0}}
+@media(max-width:650px){.wrap{padding-inline:20px}.nav{min-height:64px;flex-direction:column;align-items:flex-start;padding-block:12px;gap:12px}.nav-links{width:100%;overflow:auto;gap:16px;padding-bottom:3px;white-space:nowrap}.nav-links .nav-cta{padding:2px 6px}.hero{padding:44px 0}.hero-layout,.project-grid,.lab-grid,.about,.training-grid{grid-template-columns:1fr}.hero-visual{justify-self:center;max-width:310px}.hero .intro{font-size:16px}.status-grid>div{padding:16px 7px}.status-grid>div+div{padding-left:10px}.status-grid strong{font-size:16px}.status-grid span{font-size:11px}section{padding:56px 0}.project-card{min-height:0;padding:20px}.contact{padding:24px;flex-direction:column;align-items:flex-start}.section-head{gap:10px}.diagram{padding:15px}html{scroll-padding-top:115px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
-
-        /* شريط التنقل العلوي النظيف */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background-color: #0d0f12;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 2px solid var(--primary-color);
-        }
-
-        .logo {
-            font-family: 'Oswald', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 16px;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* الواجهة التعريفية النظيفة (الديزاين القديم المطور) */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 10%;
-            background-color: #0d0f12;
-            border-bottom: 1px solid #1f242c;
-        }
-
-        .hero h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 52px;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .hero .subtitle {
-            font-size: 20px;
-            color: var(--primary-color);
-            margin-bottom: 35px;
-            font-weight: 700;
-            letter-spacing: 3px;
-        }
-
-        .hero p {
-            max-width: 750px;
-            color: var(--text-muted);
-            margin-bottom: 45px;
-            font-size: 18px;
-        }
-
-        /* تصميم البوتونات الجديدة الجذابة مع اللوجو */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(200px, 240px));
-            gap: 20px;
-            justify-content: center;
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 500px;
-        }
-
-        .custom-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 14px 20px;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        /* تأثير المرور المضيء فوق الأزرار لجعلها متألقة */
-        .custom-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
-            filter: brightness(1.2);
-        }
-
-        /* تلوين الأزرار بهوية المواقع الفخمة */
-        .btn-google {
-            background-color: #2b323d;
-            border: 2px solid var(--primary-color);
-        }
-        .btn-google:hover {
-            box-shadow: 0 0 15px var(--primary-color);
-        }
-
-        .btn-linkedin {
-            background-color: var(--linkedin-color);
-        }
-        .btn-linkedin:hover {
-            box-shadow: 0 0 15px var(--linkedin-color);
-        }
-
-        .btn-github {
-            background-color: #24292e;
-            border: 1px solid #444;
-        }
-        .btn-github:hover {
-            box-shadow: 0 0 15px #ffffff;
-        }
-
-        .btn-carrd {
-            background-color: #4a5568;
-        }
-        .btn-carrd:hover {
-            box-shadow: 0 0 15px #4a5568;
-        }
-
-        .custom-btn i {
-            font-size: 20px;
-        }
-
-        /* قسم المهارات والمشاريع السفلي المنسق */
-        .container {
-            padding: 70px 8%;
-        }
-
-        .section-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 36px;
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background-color: var(--primary-color);
-            margin: 10px auto 0;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background-color: var(--card-bg);
-            border: 1px solid #1f242c;
-            border-radius: 6px;
-            padding: 30px;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-        }
-
-        .project-card i {
-            font-size: 40px;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-        }
-
-        .project-card h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            background-color: #090b0d;
-            border-top: 1px solid #1f242c;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-    </style>
+/* Keep controls accessible as the layout narrows. */
+.skip { position: fixed; }
+.filters[hidden] { display: none; }
+.filters button { min-height: 44px; }
+.nav-links a, .project-card .links a { display: inline-flex; min-height: 44px; align-items: center; }
+.project-card .links { padding-top: 6px; gap: 0 16px; }
+.hero-visual { margin: 0; }
+.nav-links a:focus-visible, .project-card .links a:focus-visible { border-radius: 4px; }
+@media (max-width: 800px) {
+  header { position: static; }
+  html { scroll-padding-top: 16px; }
+  .nav { flex-wrap: wrap; gap: 4px 18px; padding-block: 10px; }
+  .nav-links { flex-wrap: wrap; overflow: visible; white-space: normal; gap: 0 16px; }
+}
+@media (max-width: 650px) {
+  .nav { flex-direction: row; }
+  .nav-links { gap: 0 13px; }
+  .nav-links .nav-cta { padding-inline: 9px; }
+  .project-card .links a { min-height: 44px; }
+  .skills-grid, .project-grid, .training-grid { gap: 14px; }
+}
+@media (max-width: 380px) {
+  .wrap { padding-inline: 16px; }
+  .hero .actions .btn, .contact .actions .btn { flex: 1 1 100%; }
+  .contact .actions { width: 100%; }
+  .photo-caption { flex-wrap: wrap; }
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">ZA</span><span>Zahra Al Hasaene<small>Cyber Security Portfolio</small></span></a><div class="nav-links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#lab">Home Lab</a><a href="#training">Training</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div></nav></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="home"><div class="wrap hero-layout"><div><p class="eyebrow">Cyber security portfolio</p><h1>Zahra<br><span>Al Hasaene</span></h1><p class="subtitle">Security Operations · Cloud Security · Incident Investigation</p><p class="intro">I investigate security events, validate cloud controls and document evidence through hands-on training and an authorised home lab. My background in HTML web design brings clarity to technical reporting and digital presentation.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">→</span></a><a class="btn" href="https://github.com/alhasaenezahra-cyber">GitHub profile</a></div></div><figure class="hero-visual"><img src="assets/zahra-al-hasaene-workstation.jpg" alt="Zahra Al Hasaene at her home computer workstation" width="1254" height="1254" fetchpriority="high" decoding="async"><figcaption class="photo-caption"><strong>HOME LAB</strong><span>Newcastle upon Tyne, UK</span></figcaption></figure></div></section>
+<div class="status-strip"><div class="wrap status-grid"><div><strong>6</strong><span>Featured practical projects</span></div><div><strong>SOC + Cloud</strong><span>Security learning pathways</span></div><div><strong>UK remote</strong><span>Entry-level opportunities</span></div></div></div>
+<section id="projects"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Case studies</p><h2>Selected security projects</h2></div><p>Guided training and home-lab investigations with documented findings, evidence and scope.</p></div><div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" aria-pressed="true" data-filter="all">All projects</button><button type="button" aria-pressed="false" data-filter="soc">SOC</button><button type="button" aria-pressed="false" data-filter="endpoint">Endpoint</button><button type="button" aria-pressed="false" data-filter="cloud">Cloud</button><button type="button" aria-pressed="false" data-filter="network">Network</button></div><p id="result" class="visually-hidden" role="status" aria-atomic="true">6 projects shown</p><div class="project-grid"><article class="project-card" data-category="soc"><div class="project-top"><span class="category">SOC investigation</span></div><h3>SOC Analyst Investigation</h3><p>Investigated suspicious SSH activity in a guided TryHackMe simulation, correlated authentication events and escalated the case.</p><div class="finding"><b>DOCUMENTED RESULT</b>Authorised simulated containment was confirmed; wider compromise remained unverified.</div><div class="tags"><span>TryHackMe</span><span>Alert triage</span><span>Incident response</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/thm-soc-analyst-investigation" aria-label="View case study: SOC Analyst Investigation">View case study <span aria-hidden="true">→</span></a><a href="https://github.com/alhasaenezahra-cyber/thm-soc-analyst-investigation/blob/main/docs/incident-summary.md" aria-label="Evidence: SOC Analyst Investigation">Evidence <span aria-hidden="true">→</span></a></div></article><article class="project-card" data-category="soc endpoint"><div class="project-top"><span class="category">Endpoint monitoring</span></div><h3>Wazuh File Integrity Monitoring</h3><p>Configured real-time monitoring and reviewed file creation, modification and deletion alerts from a dedicated Windows test folder.</p><div class="finding"><b>DOCUMENTED RESULT</b>All three planned GUI actions were detected across five events; PowerShell exercise was demonstrated separately and reviewed collaboratively.</div><div class="tags"><span>Wazuh</span><span>Windows</span><span>FIM</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/Wazuh-FIM-PowerShell-Investigation" aria-label="View case study: Wazuh File Integrity Monitoring">View case study <span aria-hidden="true">→</span></a><a href="https://github.com/alhasaenezahra-cyber/Wazuh-FIM-PowerShell-Investigation/blob/main/docs/soc-investigation.md" aria-label="Evidence: Wazuh File Integrity Monitoring">Evidence <span aria-hidden="true">→</span></a></div></article><article class="project-card" data-category="soc endpoint"><div class="project-top"><span class="category">Authentication analysis</span></div><h3>Wazuh Failed Login Investigation</h3><p>Reviewed Windows failed-logon alerts and compared them against successful authentication alerts in a scoped Wazuh search.</p><div class="finding"><b>DOCUMENTED RESULT</b>Five failed-logon alerts; operator confirmed benign authorised activity. Raw Windows logs were not reviewed.</div><div class="tags"><span>Wazuh</span><span>Event ID 4625</span><span>Log analysis</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/wazuh-soc-failed-login-investigation" aria-label="View case study: Wazuh Failed Login Investigation">View case study <span aria-hidden="true">→</span></a><a href="https://github.com/alhasaenezahra-cyber/wazuh-soc-failed-login-investigation/blob/main/SOC_Investigation_Report.md" aria-label="Evidence: Wazuh Failed Login Investigation">Evidence <span aria-hidden="true">→</span></a></div></article><article class="project-card" data-category="cloud"><div class="project-top"><span class="category">Cloud security assessment</span></div><h3>Google Cloud Security Assessment</h3><p>Exported Cloud Asset Inventory data and assessed configuration and access policies using CFT Scorecard.</p><div class="finding"><b>DOCUMENTED RESULT</b>Three policy violations identified. Remediation was proposed, not applied or retested. Guided lab: 100%.</div><div class="tags"><span>GSP698</span><span>IAM</span><span>Policy-as-code</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/GSP698-Google-Cloud-Security-Assessment" aria-label="View case study: Google Cloud Security Assessment">View case study <span aria-hidden="true">→</span></a></div></article><article class="project-card" data-category="cloud network"><div class="project-top"><span class="category">Cloud infrastructure</span></div><h3>Private Kubernetes Cluster Security</h3><p>Compared automatically provisioned and custom VPC subnets for private GKE worker nodes and restricted administrative access.</p><div class="finding"><b>DOCUMENTED RESULT</b>Six observed nodes had internal addresses only; the control plane still used a public endpoint. Lab: 100/100.</div><div class="tags"><span>GSP178</span><span>GKE</span><span>VPC</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/GSP178-Private-Kubernetes-Cluster-Security" aria-label="View case study: Private Kubernetes Cluster Security">View case study <span aria-hidden="true">→</span></a><a href="https://github.com/alhasaenezahra-cyber/GSP178-Private-Kubernetes-Cluster-Security/blob/main/report.pdf" aria-label="Evidence: Private Kubernetes Cluster Security">Evidence <span aria-hidden="true">→</span></a></div></article><article class="project-card" data-category="cloud network"><div class="project-top"><span class="category">Network monitoring</span></div><h3>Packet Mirroring &amp; Suricata IDS</h3><p>Configured mirrored network traffic and prepared a private Suricata collector in an authorised Google Cloud lab.</p><div class="finding"><b>DOCUMENTED RESULT</b>Recorded 100/100 and connectivity checks; end-to-end IDS alert generation was not verified.</div><div class="tags"><span>GSP474</span><span>Suricata</span><span>Packet Mirroring</span></div><div class="links"><a href="https://github.com/alhasaenezahra-cyber/gcp-packet-mirroring-suricata-gsp474" aria-label="View case study: Packet Mirroring &amp; Suricata IDS">View case study <span aria-hidden="true">→</span></a><a href="https://github.com/alhasaenezahra-cyber/gcp-packet-mirroring-suricata-gsp474/blob/main/docs/evidence.md" aria-label="Evidence: Packet Mirroring &amp; Suricata IDS">Evidence <span aria-hidden="true">→</span></a></div></article></div><p style="margin:24px 0 0"><a href="https://github.com/alhasaenezahra-cyber?tab=repositories">Explore all repositories →</a></p></div></section>
+<section id="skills" class="panel-section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Practical toolkit</p><h2>Technical capabilities</h2></div><p>Tools and concepts practised through guided labs, independent study and investigation exercises.</p></div><div class="skills-grid">
+<article class="skill-card"><h3>Monitoring &amp; investigation</h3><div class="badges"><img alt="Wazuh" src="assets/wazuh.svg"><img alt="Wireshark" src="assets/wireshark.svg"><img alt="Suricata" src="assets/suricata.svg"><img alt="Nmap" src="assets/nmap.svg"></div><p>SIEM alerts, Windows event logs, file integrity monitoring, network traffic analysis and evidence correlation.</p></article>
+<article class="skill-card"><h3>Cloud &amp; infrastructure</h3><div class="badges"><img alt="Google Cloud" src="assets/google-cloud.svg"><img alt="Kubernetes" src="assets/kubernetes.svg"><img alt="Linux" src="assets/linux.svg"><img alt="Windows" src="assets/windows.svg"><img alt="Proxmox VE" src="assets/proxmox-ve.svg"></div><p>Google Cloud IAM, VPC, KMS, policy assessment, GKE, Linux and virtualised lab environments.</p></article>
+<article class="skill-card"><h3>Scripting &amp; web design</h3><div class="badges"><img alt="Python" src="assets/python.svg"><img alt="Bash" src="assets/bash.svg"><img alt="PowerShell" src="assets/powershell.svg"><img alt="SQL" src="assets/sql.svg"><img alt="HTML" src="assets/html.svg"></div><p>Fundamentals of Python, PowerShell, Bash and SQL; previous HTML web design background.</p></article></div></div></section>
+<section id="lab"><div class="wrap lab-grid"><div class="lab-copy"><p class="eyebrow">Authorised learning environment</p><h2>My security home lab</h2><p>A Proxmox-based virtual environment for learning how security events are collected, correlated and investigated. Windows endpoints send telemetry to Wazuh, while Linux supports command-line study and system analysis.</p><p><a href="https://github.com/alhasaenezahra-cyber/wazuh-soc-failed-login-investigation">Explore a documented investigation →</a></p></div><div class="diagram" role="group" aria-label="Conceptual authorised home lab architecture"><div class="label">Conceptual home lab architecture</div><div class="diagram-inner"><div class="node"><strong>Proxmox VE</strong><small>Virtualisation host</small></div><div class="connector">Virtual machines ↓</div><div class="diagram-rows"><div class="node"><strong>Windows endpoint</strong><small>Wazuh agent · Event logs / FIM</small></div><div class="node"><strong>Linux</strong><small>System and log analysis practice</small></div></div><div class="connector">Windows telemetry ↓</div><div class="node collection"><strong>Wazuh server &amp; dashboard</strong><small>Collection · rules · alerts · investigation</small></div></div><p class="muted" style="font-size:11px;margin:12px 0 0">Logical learning architecture; private network addresses intentionally omitted.</p></div></div></section>
+<section id="training" class="panel-section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Professional development</p><h2>Training &amp; learning</h2></div><p>Practical learning records and documented evidence. Formal credentials are listed only when verified.</p></div><div class="training-grid"><article class="training-card"><h3>Google Cybersecurity</h3><p>Coursera cybersecurity coursework, foundational security concepts, incident response and security operations.</p></article><article class="training-card"><h3>Google Cloud &amp; Google Skills</h3><p>Hands-on training in IAM, cloud networking, encryption, private Kubernetes clusters and security configuration assessments.</p></article><article class="training-card"><h3>TryHackMe</h3><p>Simulated SOC investigations, alert triage, escalation and authorised containment in training environments.</p></article><article class="training-card"><h3>Hack The Box Academy</h3><p>Linux fundamentals and practical command-line learning.</p></article></div></div></section>
+<section id="about"><div class="wrap about"><div><p class="eyebrow">About me</p><h2>From web design to<br>cyber security.</h2></div><div><p>I am developing towards entry-level cyber security roles in the UK, with a particular interest in SOC analysis, cloud security, incident response and threat intelligence.</p><p>My earlier HTML web design background informs how I present investigations: structured evidence, clear diagrams and understandable technical documentation. I aim to keep every case study honest about what was observed, what remains uncertain and what should be investigated next.</p><p>This portfolio documents learning in authorised home-lab and guided training environments. Paid employment is outside its scope.</p></div></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="contact"><div><h2>Let's connect.</h2><p>Open to UK-based, fully remote entry-level and trainee cyber security opportunities.</p></div><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7/">LinkedIn</a><a class="btn" href="https://github.com/alhasaenezahra-cyber">GitHub</a></div></div></div></section>
+</main><footer><div class="wrap foot"><span>© 2026 Zahra Al Hasaene</span><span>Independent cybersecurity learning portfolio · Newcastle upon Tyne, UK</span></div></footer>
+<script>
+(() => {
+  const controls = document.querySelector('.filters');
+  const buttons = [...controls.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('.project-card')];
+  const status = document.querySelector('#result');
 
-    <!-- شريط التنقل العلوي -->
-    <nav>
-        <div class="logo">ZAHRA PORTFOLIO</div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#projects">Focus & Skills</a></li>
-        </ul>
-    </nav>
+  function updateProjects(button) {
+    const filter = button.dataset.filter;
+    let visibleCount = 0;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    for (const card of cards) {
+      const isVisible = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    }
+    status.textContent = visibleCount + (visibleCount === 1 ? ' project shown' : ' projects shown');
+  }
 
-    <!-- الواجهة التعريفية النظيفة بالأزرار الجذابة واللوجوهات -->
-    <section class="hero">
-        <h1>Zahra Al Hasane</h1>
-        <div class="subtitle">CYBERSECURITY ANALYST</div>
-        <p>Dedicated Cyber Security Specialist passionate about protecting digital environments, monitoring network traffic, investigating vulnerabilities, and implementing robust proactive security frameworks.</p>
-        
-        <!-- شبكة البوتونات المتألقة الجديدة مع لوجو كل موقع -->
-        <div class="btn-grid">
-            <a href="https://sites.google.com/view/zahra-alhasane" target="_blank" class="custom-btn btn-google">
-                <i class="fab fa-google"></i> Google Site
-            </a>
-            <a href="https://www.linkedin.com/in/zahra-al-hasaene-3302393b7" target="_blank" class="custom-btn btn-linkedin">
-                <i class="fab fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="https://alhasaenezahra-cyber.github.io" target="_blank" class="custom-btn btn-github">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-            <a href="https://alhasaenezahra.carrd.co" target="_blank" class="custom-btn btn-carrd">
-                <i class="fas fa-id-card"></i> Carrd Site
-            </a>
-        </div>
-    </section>
-
-    <!-- الأقسام الفنية المتخصصة -->
-    <section class="container" id="projects">
-        <h2 class="section-title">Professional Experience & Focus</h2>
-        <div class="projects-grid">
-            
-            <div class="project-card">
-                <i class="fas fa-shield-alt"></i>
-                <h3>SIEM & Monitoring</h3>
-                <p>Focused on real-time threat detection, Wazuh SIEM deployment, log analysis, alert investigation, and continuous monitoring to defend enterprise infrastructure.</p>
-            </div>
-
-            <div class="project-card">
-                <i class="fas fa-network-wired"></i>
-                <h3>Cybersecurity Focus</h3>
-                <p>Threat detection, vulnerability assessment, network security layout management, risk analysis, and structured SOC operations.</p>
-            </div>
-
-            <div class="project-card">
-                <i class="fas fa-terminal"></i>
-                <h3>Technical Skills</h3>
-                <p>Hands-on expertise utilizing Linux systems, Python scripting for automation, Wireshark packet capture, Nmap scanning, and Windows Server management.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- التذييل السفلي للموقع -->
-    <footer>
-        <p>&copy; 2026 Zahra Al Hasane. All Rights Reserved.</p>
-    </footer>
-
+  buttons.forEach(button => button.addEventListener('click', () => updateProjects(button)));
+  controls.hidden = false;
+})();
+</script>
 </body>
 </html>
